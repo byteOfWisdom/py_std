@@ -1,5 +1,6 @@
 from propeller import GenericOp
 import propeller as p
+import inspect
 
 
 def none(x):
@@ -82,5 +83,6 @@ def print_csv_table(data, file):
         
 
 
-# def default_plot(x, y, label=None):
-#     if isinstance(x[0])
+def function_args(f):
+    sig = inspect.signature(f)
+    return list(sig.parameters)

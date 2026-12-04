@@ -7,6 +7,7 @@ def plt_pretty(xlabel, ylabel):
     plt.grid(which="major")
     plt.grid(which="minor", linestyle=":", linewidth=0.5)
     plt.gca().minorticks_on()
+    plt.gca().tick_params(direction="in", which="both", axis="both")
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.tight_layout()
@@ -14,13 +15,7 @@ def plt_pretty(xlabel, ylabel):
 
 def plt_finish(xlabel, ylabel, save_to=False):
     plt.gcf().set_size_inches(16/1.75, 9/1.75)
-    plt.grid(which="major")
-    plt.grid(which="minor", linestyle=":", linewidth=0.5)
-    plt.gca().minorticks_on()
-    plt.xlabel(xlabel)
-    plt.ylabel(ylabel)
-    plt.legend()
-    plt.tight_layout()
+    plt_pretty(xlabel, ylabel)
     if save_to:
         plt.savefig(save_to)
     else:
