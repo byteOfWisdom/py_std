@@ -172,7 +172,7 @@ def curve_fit(func, x, y, p0=None, maxfev=1000, bounds=None):
         p0 = np.ones(argc)
 
     func = np.vectorize(func)
-    params_cf, cov = scipy.optimize.curve_fit(func, x_values, y_values, sigma=y_errors, p0=p0, maxfev=maxfev, absolute_sigma=False, bounds=bounds if some(bounds) else (-np.inf, np.inf))
+    params_cf, cov = scipy.optimize.curve_fit(func, x_values, y_values, sigma=y_errors, p0=p0, maxfev=maxfev, absolute_sigma=False, bounds=bounds if std.some(bounds) else (-np.inf, np.inf))
     std_devs_cf = np.sqrt(np.diag(cov))
     goodness_cf = goodness_of_fit(y_values, func(x_values, *params_cf))
     return fit_params_tuple(*params_cf), (std_devs_cf, goodness_cf)
