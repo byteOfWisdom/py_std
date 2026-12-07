@@ -7,7 +7,7 @@ def plt_pretty(xlabel, ylabel):
     plt.grid(which="major")
     plt.grid(which="minor", linestyle=":", linewidth=0.5)
     plt.gca().minorticks_on()
-    plt.gca().tick_params(direction="in", which="both", axis="both")
+    plt.gca().tick_params(direction="in", which="both", axis="both", bottom=True, top=True, left=True, right=True)
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.tight_layout()
